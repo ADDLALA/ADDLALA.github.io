@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ADDLALA 的建築實務、監造、教學與展示公開作品索引。"><title>ADDLALA｜建築與研究數位工作站</title>
+<style>
+:root{color-scheme:light;--ink:#202d28;--muted:#496057;--line:#9bac9e;--paper:#f4f2e9;--accent:#23533c}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}main{width:min(100% - 2rem,66rem);margin:auto;padding:clamp(1.5rem,6vw,4rem) 0}header{border-bottom:1px solid var(--line);margin-bottom:1.35rem;padding-bottom:.4rem}h1{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.2;margin:.25rem 0}.eyebrow{color:var(--muted);font-size:.84rem;letter-spacing:.1em}.controls{display:flex;gap:.8rem;flex-wrap:wrap}label{display:grid;gap:.3rem;min-width:0}label:first-child{flex:1 1 15rem}input,select{min-width:0;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.3rem;background:#fff;color:inherit}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}article{background:#fff;border:1px solid var(--line);padding:1.1rem;border-radius:.4rem;overflow-wrap:anywhere}h2{font-size:1.2rem;margin:.25rem 0}a{color:var(--accent);text-underline-offset:.2em;display:inline-block;padding:.38rem 0}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}footer{color:var(--muted);margin-top:2rem}@media(max-width:620px){.grid{grid-template-columns:1fr}.controls label{flex:1 1 100%}}
+</style></head><body><main>
+<header><p class="eyebrow">ADDLALA · ARCHITECTURE / RESEARCH / PRACTICE</p><h1>建築與研究數位工作站</h1><p>從同一個入口查找建築實務、監造、教學與展示的公開作品。</p></header>
+<div class="controls" id="controls" hidden><label>關鍵字<input id="q" type="search" placeholder="例如：和美、斗栱、物價"></label><label>分類<select id="topic"><option value="">全部</option><option>實務</option><option>監造</option><option>教學</option><option>展示</option></select></label></div>
+<p id="count" role="status"></p><section class="grid" aria-label="公開網站">
+<article data-topic="實務" data-keywords="hca-construction-prices 估價 材料 工料"><span class="eyebrow">實務</span><h2>營建物價查詢</h2><p>查詢營建材料物價、公共工程工項與綱要編碼。</p><a href="https://addlala.github.io/hca-construction-prices/" aria-label="開啟：營建物價查詢">開啟網站 →</a></article>
+<article data-topic="教學" data-keywords="zhujian-architecture-atlas 建築史 朝代 木構 斗栱"><span class="eyebrow">教學</span><h2>築見｜中國建築史動態群島</h2><p>以互動案例探索中國建築史。模型為教學示意。</p><a href="https://addlala.github.io/zhujian-architecture-atlas/" aria-label="開啟：築見｜中國建築史動態群島">開啟網站 →</a></article>
+<article data-topic="監造" data-keywords="hemei-parking-progress-public 糖友里 排程 計畫 S曲線"><span class="eyebrow">監造</span><h2>和美停車場｜預定時程查詢</h2><p>公開唯讀版。依原圖查詢預定施工網圖與工期，不記錄實際進度。</p><a href="https://addlala.github.io/hemei-parking-progress-public/" aria-label="開啟：和美停車場｜預定時程查詢">開啟網站 →</a></article>
+<article data-topic="展示" data-keywords="hemei-parking-demo 糖友里 剖面 示意"><span class="eyebrow">展示</span><h2>和美停車場｜互動剖面示範</h2><p>施工階段、剖面與週報介面示意，不是正式施工紀錄。</p><a href="https://addlala.github.io/hemei-parking-demo/" aria-label="開啟：和美停車場｜互動剖面示範">開啟網站 →</a></article>
+</section><footer>ADDLALA · 公開作品索引</footer></main>
+<script>
+const q=document.querySelector('#q'), topic=document.querySelector('#topic'), count=document.querySelector('#count');
+const norm=s=>s.normalize('NFKC').trim().toLocaleLowerCase('zh-Hant');
+const items=Array.from(document.querySelectorAll('article[data-topic]'),node=>({node,topic:node.dataset.topic,text:norm(node.textContent+' '+node.dataset.keywords)}));
+function render(){const words=norm(q.value).split(/\s+/).filter(Boolean);let n=0;for(const {node,topic:key,text} of items){const show=(!topic.value||key===topic.value)&&words.every(word=>text.includes(word));node.hidden=!show;if(show)n++;}count.textContent=n?'顯示 '+n+' 個網站':'沒有符合的網站。請試試其他關鍵字或選擇「全部」。';}
+q.addEventListener('input',render);topic.addEventListener('change',render);document.querySelector('#controls').hidden=false;render();
+</script></body></html>
